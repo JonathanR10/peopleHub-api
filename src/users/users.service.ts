@@ -1,10 +1,34 @@
 import { Injectable } from '@nestjs/common';
+
+import { InjectRepository } from '@nestjs/typeorm';
+import { User } from './users.entity';
+import { Repository } from 'typeorm';
+
+@Injectable()
+export class UsersService {
+  constructor(
+    @InjectRepository(User)
+    private readonly userRepository: Repository<User>,
+  ) {}
+
+  async getAllUsers(): Promise<User[]> {
+    return await this.userRepository.find();
+  }
+
+  async getUserById(id: number): Promise<User | null> {
+    return await this.userRepository.findOne({
+      where: { id },
+    });
+  }
+}
+/*
+
+
 import { allUsers, User } from 'src/Utils/usersData';
 import { CreateUserDTO } from './DTO/createUser.dto';
 import { UpdateUserDto } from './DTO/updateUser.dto';
 
-@Injectable()
-export class UsersService {
+
   private users: User[] = [...allUsers];
 
   getAllUsers(): User[] {
@@ -42,4 +66,4 @@ export class UsersService {
     this.users = this.users.filter((us) => us.id !== id);
     return this.users;
   }
-}
+    */

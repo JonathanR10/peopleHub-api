@@ -25,7 +25,7 @@ export class UsersController {
   getUserById(@Param('id', ParseIntPipe) id: number) {
     return this.usersService.getUserById(id);
   }
-
+  /*
   @Post()
   addUser(@Body() newUserData: CreateUserDTO) {
     return this.usersService.addUser(newUserData);
@@ -43,4 +43,5 @@ export class UsersController {
   deleteUserById(@Param('id', ParseIntPipe) id: number) {
     return this.usersService.deleteUserById(id);
   }
+    */
 }
