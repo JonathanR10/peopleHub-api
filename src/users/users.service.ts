@@ -1,24 +1,31 @@
 import { Injectable } from '@nestjs/common';
-
-import { InjectRepository } from '@nestjs/typeorm';
 import { User } from './users.entity';
-import { Repository } from 'typeorm';
+import { CreateUserDTO } from './DTO/createUser.dto';
+import { UsersRepository } from './users.repository';
+import { UpdateUserDto } from './DTO/updateUser.dto';
 
 @Injectable()
 export class UsersService {
-  constructor(
-    @InjectRepository(User)
-    private readonly userRepository: Repository<User>,
-  ) {}
+  constructor(private readonly usersRepository: UsersRepository) {}
 
   async getAllUsers(): Promise<User[]> {
-    return await this.userRepository.find();
+    return await this.usersRepository.getAllUsers();
   }
 
   async getUserById(id: number): Promise<User | null> {
-    return await this.userRepository.findOne({
-      where: { id },
-    });
+    return await this.usersRepository.getUserById(id);
+  }
+
+  async addUser(newUserData: CreateUserDTO): Promise<User> {
+    return await this.usersRepository.addUser(newUserData);
+  }
+
+  async updateUser(id: number, newUserData: UpdateUserDto) {
+    return await this.usersRepository.updateUser(id, newUserData);
+  }
+
+  async deleteUser(id: number) {
+    return await this.usersRepository.deleteUserById(id);
   }
 }
 /*

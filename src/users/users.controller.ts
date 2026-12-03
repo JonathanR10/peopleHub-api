@@ -25,7 +25,26 @@ export class UsersController {
   getUserById(@Param('id', ParseIntPipe) id: number) {
     return this.usersService.getUserById(id);
   }
-  /*
+
+  @Post()
+  addUser(@Body() newUserData: CreateUserDTO) {
+    return this.usersService.addUser(newUserData);
+  }
+
+  @Put(':id')
+  updateUser(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() newUserData: UpdateUserDto,
+  ) {
+    return this.usersService.updateUser(id, newUserData);
+  }
+
+  @Delete(':id')
+  deleteUserById(@Param('id', ParseIntPipe) id: number) {
+    return this.usersService.deleteUser(id);
+  }
+}
+/*
   @Post()
   addUser(@Body() newUserData: CreateUserDTO) {
     return this.usersService.addUser(newUserData);
@@ -44,4 +63,3 @@ export class UsersController {
     return this.usersService.deleteUserById(id);
   }
     */
-}
