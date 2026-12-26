@@ -1,5 +1,5 @@
 import { Repository } from 'typeorm';
-import { User } from './users.entity';
+import { User } from './entities/users.entity';
 import {
   BadRequestException,
   Injectable,
@@ -20,7 +20,7 @@ export class UsersRepository {
     return await this.usersRepository.find();
   }
 
-  async getUserById(id: number): Promise<User | null> {
+  async getUserById(id: string): Promise<User | null> {
     return await this.usersRepository.findOne({ where: { id } });
   }
 
@@ -39,7 +39,7 @@ export class UsersRepository {
     return this.usersRepository.save(newUserData);
   }
 
-  async updateUser(id: number, newUserData: UpdateUserDto) {
+  async updateUser(id: string, newUserData: UpdateUserDto) {
     const foundUser = await this.getUserById(id);
     if (!foundUser) {
       throw new NotFoundException(`No se encontro usuario con id = ${id}`);
@@ -49,7 +49,7 @@ export class UsersRepository {
     return savedUser;
   }
 
-  async deleteUserById(id: number) {
+  async deleteUserById(id: string) {
     const foundUser = await this.getUserById(id);
     if (!foundUser) {
       throw new NotFoundException(

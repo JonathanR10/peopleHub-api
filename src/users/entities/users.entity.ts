@@ -5,11 +5,10 @@ import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
   schema: 'dbo',
 })
 export class User {
-  @PrimaryGeneratedColumn({
+  @PrimaryGeneratedColumn('uuid', {
     name: 'Id',
-    type: 'int',
   })
-  id!: number;
+  id!: string;
 
   @Column({
     name: 'Name',

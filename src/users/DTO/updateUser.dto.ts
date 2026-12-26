@@ -10,7 +10,7 @@ import {
 
 export class UpdateUserDto {
   @IsEmpty({ message: 'Id no es un parametro editable' })
-  id?: number;
+  id?: string;
 
   @IsOptional()
   @IsNotEmpty({ message: 'Name cannot be empty' })

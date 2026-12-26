@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { User } from './users.entity';
+import { User } from './entities/users.entity';
 import { CreateUserDTO } from './DTO/createUser.dto';
 import { UsersRepository } from './users.repository';
 import { UpdateUserDto } from './DTO/updateUser.dto';
@@ -12,7 +12,7 @@ export class UsersService {
     return await this.usersRepository.getAllUsers();
   }
 
-  async getUserById(id: number): Promise<User | null> {
+  async getUserById(id: string): Promise<User | null> {
     return await this.usersRepository.getUserById(id);
   }
 
@@ -20,11 +20,11 @@ export class UsersService {
     return await this.usersRepository.addUser(newUserData);
   }
 
-  async updateUser(id: number, newUserData: UpdateUserDto) {
+  async updateUser(id: string, newUserData: UpdateUserDto) {
     return await this.usersRepository.updateUser(id, newUserData);
   }
 
-  async deleteUser(id: number) {
+  async deleteUser(id: string) {
     return await this.usersRepository.deleteUserById(id);
   }
 }
